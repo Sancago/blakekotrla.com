@@ -1,0 +1,34 @@
+import { defineConfig } from "vite";
+import videos from "./src/new-arc-videos.json";
+
+const dateFormat = new Intl.DateTimeFormat("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
+
+function escapeText(text) {
+  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function videoCard(video) {
+  return `<li>
+    <a class="content-card" href="https://www.youtube.com/watch?v=${video.id}">
+      <div class="content-thumbnail">
+        <img src="/images/video-${video.id}.webp" width="840" height="472" loading="lazy" alt="" />
+        <span class="play-mark" aria-hidden="true">▶</span>
+      </div>
+      <div class="content-meta"><span>New Arc Ventures</span><time datetime="${video.published}">${dateFormat.format(new Date(video.published))}</time></div>
+      <h3>${escapeText(video.title)}</h3>
+      <p>${escapeText(video.description)}</p>
+    </a>
+  </li>`;
+}
+
+export default defineConfig({
+  build: { rollupOptions: { input: ["index.html", "archive/index.html"] } },
+  plugins: [{
+    name: "static-content-cards",
+    transformIndexHtml(html) {
+      const ordered = [...videos].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+      return html.replace(/(<ul class="content-list"(?: data-limit="(\d+)")?>)<!-- content cards -->/,
+        (_, opening, limit) => opening + ordered.slice(0, limit ? Number(limit) : ordered.length).map(videoCard).join("\n"));
+    },
+  }],
+});
