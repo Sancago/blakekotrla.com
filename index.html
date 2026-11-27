@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#25211e" />
+    <meta name="theme-color" content="#191a16" />
     <meta
       name="description"
       content="I'm Blake Kotrla. Here are my active projects and the services I offer across production, live events, and post-production."
@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
-      href="/fonts/dm-sans-medium.ttf"
+      href="/fonts/space-grotesk-bold.ttf"
       as="font"
       type="font/ttf"
       crossorigin
@@ -24,6 +24,8 @@
       crossorigin
     />
     <link rel="preload" href="/images/blake-kotrla-cutout.webp" as="image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/graphic.css" />
     <title>Blake Kotrla — Projects & Services</title>
   </head>
   <body>
@@ -31,7 +33,7 @@
     <header class="header">
       <a class="brand" href="#" aria-label="Blake Kotrla home">BK<span>/</span></a>
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#work">Projects</a><a href="#services">Services</a>
+        <a href="#work">Projects</a><a href="#content">Content</a><a href="#services">Services</a>
       </nav>
       <nav class="header-socials" aria-label="Social profiles">
         <a href="https://www.instagram.com/blkotrla/" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" width="17" height="17"><use href="/icons/social.svg#instagram"></use></svg></a>
@@ -41,22 +43,26 @@
         <a href="https://substack.com/@blakekotrla" aria-label="Substack" title="Substack"><svg aria-hidden="true" width="17" height="17"><use href="/icons/social.svg#substack"></use></svg></a>
       </nav>
       <a href="#contact" class="header-contact">Get in touch <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span><span></span>
-      </button>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-        <a href="#work">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a>
-      </nav>
+      <details class="mobile-menu">
+        <summary class="menu-toggle" aria-label="Navigation menu" aria-controls="mobile-nav">
+          <span></span><span></span>
+        </summary>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+          <a href="#work">Projects</a><a href="#content">Content</a><a href="#services">Services</a><a href="#contact">Contact</a>
+        </nav>
+      </details>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="personal-intro">
-          <div class="hero-content">
-            <p class="eyebrow">[ Technical &amp; Creative ]</p>
-            <h1 id="hero-title">Blake<br />Kotrla</h1>
+          <div class="hero-identity">
+            <p class="eyebrow hero-role">Technical &amp; Creative</p>
+            <h1 id="hero-title"><span class="given-name">Blake</span> <span class="family-name">Kotrla</span></h1>
+          </div>
+          <div class="hero-bio">
             <p class="personal-description">I'm a serial entrepreneur who works across film production, live events, entertainment, &amp; technology. Here’s what I’m working on.</p>
-            <a class="button" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#work">Explore projects <span aria-hidden="true">↘</span></a>
           </div>
           <figure class="hero-portrait">
             <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
@@ -73,22 +79,27 @@
               </defs>
             </svg>
             <div class="portrait-frame">
+              <div class="portrait-field" aria-hidden="true">
+                <canvas class="portrait-orbit" width="0" height="0"></canvas>
+              </div>
               <img src="/images/blake-kotrla-cutout.webp" width="1540" height="1021"
                 alt="Blake Kotrla in a baseball cap and glasses" fetchpriority="high" />
+              <span class="frame-guides" aria-hidden="true"></span>
             </div>
-            <figcaption><span>Blake Kotrla</span><span class="frame-scale" aria-hidden="true"></span></figcaption>
+            <div class="portrait-register" aria-hidden="true">
+              <span class="frame-scale"></span><span class="ink-scale"></span>
+            </div>
           </figure>
         </div>
         <nav class="discipline-strip" aria-label="Explore services by discipline">
-          <a href="#producing">Production <span aria-hidden="true">↘</span></a>
-          <a href="#live-directing">Live events <span aria-hidden="true">↘</span></a>
-          <a href="#colorist">Post-production <span aria-hidden="true">↘</span></a>
+          <a href="#producing"><i class="discipline-icon slate" aria-hidden="true"></i>Production <span aria-hidden="true">↘</span></a>
+          <a href="#live-directing"><i class="discipline-icon levels" aria-hidden="true"></i>Live events <span aria-hidden="true">↘</span></a>
+          <a href="#colorist"><i class="discipline-icon tracks" aria-hidden="true"></i>Post-production <span aria-hidden="true">↘</span></a>
         </nav>
       </section>
 
       <section class="work section-pad" id="work" aria-labelledby="work-title">
         <div class="section-header">
-          <p class="eyebrow">[ Projects ]</p>
           <h2 id="work-title">Active projects.</h2>
         </div>
         <div class="projects-grid">
@@ -160,8 +171,10 @@
       </section>
 
       <section class="latest-content section-pad" id="content" aria-labelledby="content-title">
-        <h2 id="content-title">Recent content.</h2>
-        <ul class="content-list" data-limit="3"><!-- content cards --></ul>
+        <div class="section-header">
+          <h2 id="content-title">Recent content.</h2>
+        </div>
+        <ul class="content-list" data-limit="3"><!-- content cards h3 --></ul>
         <a class="button" href="/archive/">See more <span aria-hidden="true">→</span></a>
       </section>
 
@@ -171,8 +184,7 @@
         aria-labelledby="services-title"
       >
         <div class="services-heading reveal">
-          <p class="eyebrow">[ Services ]</p>
-          <h2 id="services-title">Services<span class="serif">.</span></h2>
+          <h2 id="services-title">Services.</h2>
           <p>
             I work across production, live events, and post. Here’s where I can
             help.
@@ -180,6 +192,7 @@
           <a href="#contact" class="button button-outline"
             >Get in touch <span aria-hidden="true">↗</span></a
           >
+          <div class="services-photo" aria-hidden="true"></div>
         </div>
         <div class="service-list reveal">
           <details name="production-services" class="service" id="producing" open>
@@ -273,10 +286,12 @@
         id="contact"
         aria-labelledby="contact-title"
       >
-        <p class="eyebrow">[ Contact ]</p>
+        <p class="eyebrow">Contact</p>
         <div class="contact-main">
           <h2 id="contact-title">Have a project?</h2>
-          <button class="contact-button" data-contact>Get in touch <span aria-hidden="true">↗</span></button>
+          <form class="contact-action" action="mailto:{{contactEmail}}">
+            <button class="contact-button" type="submit">Get in touch <span aria-hidden="true">↗</span></button>
+          </form>
         </div>
       </section>
     </main>
@@ -284,7 +299,7 @@
     <footer class="footer">
       <a class="brand" href="#" aria-label="Blake Kotrla home">BK<span>/</span></a>
       <p>© <span id="year">2026</span> Blake Kotrla</p>
-      <nav class="social-links" aria-label="Social profiles">
+      <nav class="social-links" aria-label="Footer social profiles">
         <a href="https://www.instagram.com/blkotrla/">Instagram</a>
         <a href="https://www.linkedin.com/in/blake-kotrla/">LinkedIn</a>
         <a href="https://x.com/sancago">X</a>
@@ -300,10 +315,7 @@
       aria-labelledby="contact-dialog-title"
     >
       <button class="dialog-close" aria-label="Close contact form">×</button>
-      <p class="eyebrow">CONTACT BLAKE</p>
-      <h2 id="contact-dialog-title">
-        Get in <span class="serif">touch.</span>
-      </h2>
+      <h2 id="contact-dialog-title">Get in touch.</h2>
       <p class="contact-dialog-intro">Tell me a little about your project.</p>
       <form id="contact-form">
         <label

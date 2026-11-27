@@ -6,34 +6,31 @@
   align-items: center;
   overflow: hidden;
   aspect-ratio: 1.4;
-  border-radius: 5px;
   padding: 7%;
   container-type: inline-size;
 }
 .project-open {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 3%;
+  bottom: 4%;
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: var(--button-corner);
   font: 18px/1 Arial,sans-serif;
-  transition: transform .2s;
 }
-.project-card:hover .project-open { transform: translate(2px,-2px); }
-.project-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.project-card:is(:hover, :focus-visible) .project-open { color: var(--ink); background: var(--orange); }
 .project-status {
   position: absolute;
   z-index: 1;
   top: 4%;
   left: 3%;
-  padding: 3px 6px;
-  border-radius: 2px;
+  padding: 4px 7px;
   color: var(--paper);
-  background: #25211ed9;
+  background: var(--ink);
   font-size: 10px;
   white-space: nowrap;
 }
@@ -48,7 +45,6 @@
   background: url("/images/hill-country-studios-render.webp") center / cover;
   filter: grayscale(1) brightness(.75);
 }
-.hill-country-art .project-open { background: #25211ed9; }
 .hill-country-logo {
   justify-self: center;
   width: 61%;
@@ -63,6 +59,8 @@
   .project-status { font-size: 8px; padding: 2px 4px; }
 }
 .vidiot-art { color: #223318; background: #ced9b4; }
+.vidiot-art .project-open { color: #ced9b4; background: #223318; }
+.project-card:is(:hover, :focus-visible) .vidiot-art .project-open { color: #223318; background: var(--paper); }
 .vidiot-grid {
   position: absolute; inset: 0;
   background-image: radial-gradient(#22331866 .9px, transparent 1px);

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#25211e" />
+    <meta name="theme-color" content="#eadcc4" />
     <meta name="description" content="Browse Blake Kotrla’s content archive, including New Arc Ventures videos on robotics, entertainment, and storytelling." />
     <title>Content archive — Blake Kotrla</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -17,7 +17,15 @@
     </header>
     <main id="main" class="latest-content section-pad archive">
       <h1>Content archive.</h1>
-      <ul class="content-list"><!-- content cards --></ul>
+      <div class="archive-tools">
+        <span data-content-count><!-- archive-count --></span>
+        <select id="archive-order" aria-label="Sort videos" hidden>
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+        <noscript>Newest first</noscript>
+      </div>
+      <ul class="content-list"><!-- content cards h2 --></ul>
     </main>
     <script type="module" src="/src/recent-content.js"></script>
   </body>

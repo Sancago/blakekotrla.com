@@ -1,43 +1,38 @@
-import "./style.css";
-import "./graphic.css";
+import "./portrait.js";
 import "./recent-content.js";
 import { contactName, contactEmail } from "./content.js";
 
-const menuToggle = document.querySelector(".menu-toggle");
-const mobileNav = document.querySelector("#mobile-nav");
+const mobileMenu = document.querySelector(".mobile-menu");
 
 function closeMenu() {
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation");
-  mobileNav.hidden = true;
+  mobileMenu.open = false;
 }
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Open navigation" : "Close navigation",
-  );
-  mobileNav.hidden = isOpen;
-});
-mobileNav
+mobileMenu
   .querySelectorAll("a")
   .forEach((link) => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key === "Escape" && mobileMenu.open) {
+    closeMenu();
+    mobileMenu.querySelector("summary").focus();
+  }
 });
-window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+document.addEventListener("click", (event) => {
+  if (mobileMenu.open && !mobileMenu.contains(event.target)) closeMenu();
+});
+window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
   if (event.matches) closeMenu();
 });
 
 const contactDialog = document.querySelector("#contact-dialog");
-function openContact() {
-  contactDialog.showModal();
+if (typeof contactDialog.showModal === "function") {
+  const contactAction = document.querySelector(".contact-action");
+  contactAction.querySelector("button").setAttribute("aria-haspopup", "dialog");
+  contactAction.addEventListener("submit", (event) => {
+    event.preventDefault();
+    contactDialog.showModal();
+  });
 }
-document
-  .querySelectorAll("[data-contact]")
-  .forEach((button) => button.addEventListener("click", openContact));
 
 document.querySelectorAll("dialog").forEach((dialog) => {
   dialog

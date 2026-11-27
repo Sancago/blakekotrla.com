@@ -3,6 +3,9 @@ const channelFeed = "https://www.youtube.com/feeds/videos.xml?channel_id=UCCT4yC
 const feedUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(channelFeed);
 const list = document.querySelector(".content-list");
 const bundledCards = new Map([...list.children].map(row => [row.querySelector("a").href, row]));
+const cards = new Map(bundledCards);
+const sortOrder = document.querySelector("#archive-order");
+const count = document.querySelector("[data-content-count]");
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
@@ -15,7 +18,7 @@ function plainText(html = "") {
 
 function videoFromFeed(item) {
   const id = /^yt:video:([\w-]{11})$/.exec(item.guid)?.[1];
-  const published = Date.parse(item.pubDate.replace(" ", "T") + "Z");
+  const published = Date.parse((item.pubDate || "").replace(" ", "T") + "Z");
   const title = plainText(item.title);
   if (!id || !title || !Number.isFinite(published)) return null;
 
@@ -34,7 +37,7 @@ function contentCard(item) {
   const existing = bundledCards.get(item.url);
   const row = (existing || list.firstElementChild).cloneNode(true);
   row.querySelector("a").href = item.url;
-  row.querySelector("h3").textContent = item.title;
+  row.querySelector(".content-title").textContent = item.title;
   row.querySelector(".content-meta span").textContent = item.source;
   const time = row.querySelector("time");
   time.dateTime = new Date(item.published).toISOString();
@@ -54,11 +57,28 @@ async function refreshContent() {
   if (feed.status !== "ok" || feed.feed?.url !== channelFeed) return;
   const updates = feed.items.map(videoFromFeed).filter(Boolean);
   if (!updates.length) return;
-  const cards = new Map(bundledCards);
   for (const item of updates) cards.set(item.url, contentCard(item));
+  renderContent();
+}
+
+function renderContent() {
+  const focusedUrl = list.contains(document.activeElement) ? document.activeElement.closest("a")?.href : null;
+  const direction = sortOrder?.value === "oldest" ? 1 : -1;
   const published = row => Date.parse(row.querySelector("time").dateTime);
-  const ordered = [...cards.values()].sort((a, b) => published(b) - published(a));
+  const ordered = [...cards.values()].sort((a, b) => direction * (published(a) - published(b)));
   list.replaceChildren(...ordered.slice(0, Number(list.dataset.limit) || ordered.length));
+  if (count) count.textContent = `${cards.size} ${cards.size === 1 ? "video" : "videos"}`;
+  if (focusedUrl) {
+    const row = cards.get(focusedUrl);
+    const link = row?.isConnected ? row.querySelector("a") : list.querySelector("a");
+    link?.focus({ preventScroll: true });
+  }
+}
+
+if (sortOrder) {
+  sortOrder.hidden = false;
+  sortOrder.addEventListener("change", renderContent);
+  if (sortOrder.value === "oldest") renderContent();
 }
 
 // Keep the shipped cards on screen when the feed cannot be reached.
