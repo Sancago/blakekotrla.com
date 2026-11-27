@@ -2,7 +2,7 @@
 
 A responsive homepage for Blake Kotrla, with a portrait, active projects, and production services. Built with Vite and vanilla JavaScript, with self-hosted typography and locally optimized imagery.
 
-This experimental design pairs the oversized type of [IT/CONF](https://itconf.framer.website/) with the stepped shapes and wireframes in [Escape Will Make Me God.](https://youtu.be/NcJ8m4UmtrM). The masthead places Blake’s charcoal-to-apricot portrait in front of an original copper mesh. The project covers keep their own artwork and colors.
+This experimental design pairs the oversized type of [IT/CONF](https://itconf.framer.website/) with the stepped shapes and CRT texture in [Escape Will Make Me God.](https://youtu.be/NcJ8m4UmtrM). The masthead is a production monitor with a full-color picture of Blake, its luma waveform, and its vectorscope.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ Deploy the generated `dist/` folder to a static host. Use `npm run preview` to c
 - `src/content.js`: the name used in email drafts and the contact email recipient.
 - `src/style.css`: page layout, palette, typography, responsive behavior, and interactions.
 - `src/graphic.css`: artwork and hover treatments for the three project covers.
-- `src/portrait.js` draws the mesh behind `public/images/blake-kotrla-cutout.webp`. The duotone filter applies only to the photograph. See the [portrait edit prompt](assets/portrait-treatment.md).
+- The portrait monitor uses native radio buttons and CSS. Its picture and waveform assets are documented in the [portrait treatment notes](assets/portrait-treatment.md).
 - `public/images/blake-kotrla.webp`: the original optimized photo, retained unchanged. Cropping is handled by CSS.
 - `public/images/`: also retains the concert and camera artwork from the earlier concept. See [image generation notes](assets/image-prompts.md) for provenance and prompts.
 

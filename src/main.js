@@ -1,4 +1,3 @@
-import "./portrait.js";
 import "./recent-content.js";
 import { contactName, contactEmail } from "./content.js";
 

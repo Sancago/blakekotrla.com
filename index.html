@@ -55,41 +55,42 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="personal-intro">
-          <div class="hero-identity">
-            <p class="eyebrow hero-role">Technical &amp; Creative</p>
-            <h1 id="hero-title"><span class="given-name">Blake</span> <span class="family-name">Kotrla</span></h1>
-          </div>
-          <div class="hero-bio">
-            <p class="personal-description">I'm a serial entrepreneur who works across film production, live events, entertainment, &amp; technology. Here’s what I’m working on.</p>
-            <a class="button" href="#work">Explore projects <span aria-hidden="true">↘</span></a>
-          </div>
-          <figure class="hero-portrait">
-            <svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
-              <defs>
-                <filter id="portrait-duotone" color-interpolation-filters="sRGB">
-                  <!-- Continuous charcoal-to-apricot ramp, warmed through the midtones. -->
-                  <feColorMatrix type="saturate" values="0" />
-                  <feComponentTransfer>
-                    <feFuncR type="table" tableValues=".145 .445 .735 .925 1" />
-                    <feFuncG type="table" tableValues=".129 .255 .400 .572 .741" />
-                    <feFuncB type="table" tableValues=".118 .166 .205 .330 .510" />
-                  </feComponentTransfer>
-                </filter>
-              </defs>
-            </svg>
-            <div class="portrait-frame">
-              <div class="portrait-field" aria-hidden="true">
-                <canvas class="portrait-orbit" width="0" height="0"></canvas>
+        <div class="broadcast-monitor">
+          <div class="monitor-screen">
+            <div class="hero-identity">
+              <p class="eyebrow hero-role">Technical &amp; Creative</p>
+              <h1 id="hero-title"><span class="given-name">Blake</span> <span class="family-name">Kotrla</span></h1>
+            </div>
+            <figure class="hero-portrait" id="portrait-display">
+              <div class="portrait-frame">
+                <div class="test-bars" aria-hidden="true"></div>
+                <img src="/images/blake-kotrla-cutout.webp" width="1540" height="1021"
+                  alt="Blake Kotrla in a baseball cap and glasses" fetchpriority="high" />
               </div>
-              <img src="/images/blake-kotrla-cutout.webp" width="1540" height="1021"
-                alt="Blake Kotrla in a baseball cap and glasses" fetchpriority="high" />
-              <span class="frame-guides" aria-hidden="true"></span>
-            </div>
-            <div class="portrait-register" aria-hidden="true">
-              <span class="frame-scale"></span><span class="ink-scale"></span>
-            </div>
-          </figure>
+              <div class="portrait-scope waveform-view" role="img" aria-label="Luma waveform of Blake’s color portrait. Most of the picture falls in the shadows and midtones.">
+                <span class="scope-caption" aria-hidden="true">Portrait luma</span>
+                <div class="scope-plot" aria-hidden="true">
+                  <img src="/images/blake-kotrla-waveform.webp" width="720" height="320" loading="lazy" alt="" />
+                  <div class="scope-scale"><span>100%</span><span>50%</span><span>0%</span></div>
+                </div>
+              </div>
+              <div class="portrait-scope vectorscope-view" role="img" aria-label="Vectorscope of Blake’s portrait. The trace clusters near neutral and extends toward the warm hues between red and yellow.">
+                <span class="scope-caption" aria-hidden="true">Portrait chroma</span>
+                <img class="vector-plot" src="/images/blake-kotrla-vectorscope.webp" width="720" height="720" alt="" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+          <div class="monitor-panel">
+            <fieldset class="monitor-modes" aria-label="Portrait monitor view">
+              <label><input type="radio" name="portrait-view" value="picture" aria-controls="portrait-display" checked /> Picture</label>
+              <label><input type="radio" name="portrait-view" value="waveform" aria-controls="portrait-display" /> Waveform</label>
+              <label><input type="radio" name="portrait-view" value="vectorscope" aria-controls="portrait-display" /> Vectorscope</label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="hero-bio">
+          <p class="personal-description">I'm a serial entrepreneur who works across film production, live events, entertainment, &amp; technology. Here’s what I’m working on.</p>
+          <a class="button" href="#work">Explore projects <span aria-hidden="true">↘</span></a>
         </div>
         <nav class="discipline-strip" aria-label="Explore services by discipline">
           <a href="#producing"><i class="discipline-icon slate" aria-hidden="true"></i>Production <span aria-hidden="true">↘</span></a>
@@ -227,7 +228,8 @@
             <div class="service-content">
               <p>
                 Color correction and grading for film, branded content, and
-                other video projects.
+                other video projects. I also handle live shading for broadcasts
+                and events, keeping exposure and color consistent across cameras.
               </p>
             </div>
           </details>
