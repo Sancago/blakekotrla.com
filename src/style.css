@@ -419,6 +419,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   letter-spacing: -.042em;
   line-height: 1.06;
 }
+.content-title, .content-card p { overflow-wrap: anywhere; }
 .project-info p, .content-card p, .service-content p, .services-heading p {
   font-size: clamp(16px, 1.08vw, 19px);
   line-height: 1.5;
@@ -576,6 +577,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   letter-spacing: -.04em;
 }
 .service summary::-webkit-details-marker { display: none; }
+.service summary > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .service summary:focus-visible { outline-offset: -4px; }
 .service summary:hover .service-toggle { background: var(--orange); color: var(--ink); }
 .service[open] { color: var(--paper); background: var(--ink); box-shadow: inset 4px 0 var(--orange); }
@@ -592,7 +594,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .service-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
 .service[open] .service-toggle { color: var(--ink); background: var(--orange); border-color: var(--orange); }
 .service[open] .service-toggle::after { transform: translate(-50%, -50%) rotate(0); }
-.service-content p { max-width: 55ch; padding: 0 clamp(12px, 1.4vw, 22px) 23px; }
+.service-content { padding: 0 clamp(12px, 1.4vw, 22px) 23px; }
+.service-content p { max-width: 55ch; overflow-wrap: anywhere; }
+.service-content p + p { margin-top: .65em; }
 .contact { position: relative; isolation: isolate; overflow: hidden; background: var(--orange); }
 .contact::after {
   content: "";
@@ -679,6 +683,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .mobile-nav a + a { border-top: 1px solid var(--light-rule); }
 }
 @media (max-width: 760px) {
+  :root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .broadcast-monitor { margin-inline: 0; }
   .hero-bio { align-items: flex-start; flex-direction: column; gap: 16px; }
   .discipline-strip { margin-inline: 0; }
@@ -688,6 +693,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .projects-grid, .content-list { gap: 30px; }
   .projects-grid .project-art { aspect-ratio: 1.75; }
   .services { gap: 30px; }
+  .project-info p, .content-card p, .service-content p, .services-heading p { line-height: 1.6; }
+  .service-content p { text-wrap: pretty; }
   .services-photo { display: none; }
   .contact-main { flex-wrap: wrap; }
   .contact::after { width: 45%; right: -6%; }
@@ -769,15 +776,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   .content-thumbnail::after { transition: inset .18s ease-out, opacity .18s; }
   .service, .service-toggle { transition: color .18s, background-color .18s; }
   .service-toggle::after { transition: transform .2s; }
-  @supports selector(details::details-content) {
+  .service[open] .service-content { animation: service-in .2s ease-out; }
+  @keyframes service-in { from { opacity: 0; } }
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
     .service::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows .24s ease, opacity .2s ease, content-visibility .24s allow-discrete;
+      /* Keep native block layout so WebKit measures text with the loaded font. */
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size .24s ease, content-visibility .24s allow-discrete;
     }
-    .service[open]::details-content { grid-template-rows: 1fr; opacity: 1; }
-    .service-content { min-height: 0; overflow: hidden; }
+    .service[open]::details-content { block-size: auto; }
   }
   .will-reveal.is-visible { animation: enter .36s ease-out; }
   @keyframes enter { from { transform: translateY(6px); } }
