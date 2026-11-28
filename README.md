@@ -20,7 +20,7 @@ npm run check
 npm run build
 ```
 
-Deploy the generated `dist/` folder to a static host. Use `npm run preview` to check the production build locally.
+Use `npm run preview` to check the production build locally. In the GitHub repository’s Pages settings, select GitHub Actions as the source. The Pages workflow publishes `dist/` on pushes to `main` and can also run manually. It builds with relative asset URLs so the same build works at the GitHub project URL and at a custom domain.
 
 ## Customize
 

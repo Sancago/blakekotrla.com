@@ -26,14 +26,17 @@ export default defineConfig({
   build: { rollupOptions: { input: ["index.html", "archive/index.html"] } },
   plugins: [{
     name: "static-content-cards",
-    transformIndexHtml(html) {
-      const ordered = [...videos].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
-      return html
-        .replace("{{contactEmail}}", contactEmail)
-        .replace("<!-- archive-count -->", `${ordered.length} ${ordered.length === 1 ? "video" : "videos"}`)
-        .replace(/(<ul class="content-list"(?: data-limit="(\d+)")?>)<!-- content cards (h[23]) -->/,
-          (_, opening, limit, heading) => opening + ordered.slice(0, limit ? Number(limit) : ordered.length)
-            .map(video => videoCard(video, heading)).join("\n"));
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        const ordered = [...videos].sort((a, b) => Date.parse(b.published) - Date.parse(a.published));
+        return html
+          .replace("{{contactEmail}}", contactEmail)
+          .replace("<!-- archive-count -->", `${ordered.length} ${ordered.length === 1 ? "video" : "videos"}`)
+          .replace(/(<ul class="content-list"(?: data-limit="(\d+)")?>)<!-- content cards (h[23]) -->/,
+            (_, opening, limit, heading) => opening + ordered.slice(0, limit ? Number(limit) : ordered.length)
+              .map(video => videoCard(video, heading)).join("\n"));
+      },
     },
   }],
 });
